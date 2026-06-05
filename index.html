@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>S7ventech — Serviços</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #07090F;
+      --bg2:       #0D1120;
+      --bg3:       #111827;
+      --cyan:      #00E5FF;
+      --purple:    #8B5CF6;
+      --green:     #10F59B;
+      --text:      #E8EAF6;
+      --muted:     #7C8DB5;
+      --border:    rgba(255,255,255,0.07);
+      --card-bg:   rgba(255,255,255,0.04);
+      --card-hover:rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* ─── GLOW BLOBS ─── */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--cyan);   top: -200px; left: -200px; }
+    .blob-2 { width: 500px; height: 500px; background: var(--purple); bottom: 0;   right: -150px; }
+    .blob-3 { width: 300px; height: 300px; background: var(--green);  top: 50%;    left: 40%; }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* ─── HEADER ─── */
+    header {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0;
+      background: rgba(7,9,15,0.85);
+      backdrop-filter: blur(20px);
+      z-index: 100;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: var(--text);
+    }
+    .logo span { color: var(--cyan); }
+    .nav-cta {
+      background: var(--cyan);
+      color: var(--bg);
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      letter-spacing: 0.5px;
+    }
+    .nav-cta:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,229,255,0.3); }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 120px 0 100px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,229,255,0.1);
+      border: 1px solid rgba(0,229,255,0.25);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 1;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      font-weight: 300;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+
+    /* ─── SECTION TITLES ─── */
+    .section { padding: 100px 0; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      letter-spacing: 1px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      font-weight: 300;
+    }
+    .section-header { margin-bottom: 60px; }
+
+    /* ─── SERVICES GRID ─── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .service-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(0,229,255,0.2);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      display: block;
+      line-height: 1;
+    }
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+    .card-items { list-style: none; }
+    .card-items li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.2s;
+    }
+    .card-items li:last-child { border-bottom: none; }
+    .service-card:hover .card-items li { color: var(--text); }
+    .card-items li::before {
+      content: '→';
+      color: var(--cyan);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* ─── COLOR ACCENTS PER CARD ─── */
+    .card-design  .card-icon { filter: hue-rotate(0deg); }
+    .card-web     .card-icon { filter: hue-rotate(40deg); }
+    .card-social  .card-icon { filter: hue-rotate(80deg); }
+    .card-traffic .card-icon { filter: hue-rotate(200deg); }
+    .card-ia      .card-icon { filter: hue-rotate(260deg); }
+    .card-consult .card-icon { filter: hue-rotate(300deg); }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0;
+    }
+
+    /* ─── PACKAGES ─── */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .pkg-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .pkg-card.featured {
+      background: linear-gradient(135deg, rgba(0,229,255,0.08), rgba(139,92,246,0.08));
+      border-color: rgba(0,229,255,0.35);
+    }
+    .pkg-badge {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: var(--bg);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      text-transform: uppercase;
+    }
+    .pkg-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      border-color: rgba(0,229,255,0.3);
+    }
+    .pkg-emoji { font-size: 2rem; margin-bottom: 16px; display: block; }
+    .pkg-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .pkg-ideal {
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 500;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+    .pkg-items { list-style: none; flex: 1; }
+    .pkg-items li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .pkg-items li:last-child { border-bottom: none; }
+    .pkg-items li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+    .pkg-btn {
+      margin-top: 28px;
+      display: block;
+      text-align: center;
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: 1px solid rgba(0,229,255,0.3);
+      color: var(--cyan);
+      background: transparent;
+      letter-spacing: 0.5px;
+    }
+    .pkg-btn:hover { background: var(--cyan); color: var(--bg); border-color: var(--cyan); transform: translateY(-1px); }
+    .pkg-card.featured .pkg-btn {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: var(--bg);
+      border: none;
+    }
+    .pkg-card.featured .pkg-btn:hover { opacity: 0.9; }
+
+    /* ─── CTA SECTION ─── */
+    .cta-section {
+      padding: 100px 0;
+      text-align: center;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(0,229,255,0.07), rgba(139,92,246,0.07));
+      border: 1px solid rgba(0,229,255,0.15);
+      border-radius: 28px;
+      padding: 80px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 400px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    }
+    .cta-box h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .cta-box p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 300;
+    }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: var(--bg);
+      padding: 14px 36px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      letter-spacing: 0.5px;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,229,255,0.3); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 14px 36px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+      letter-spacing: 0.5px;
+    }
+    .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer .logo-foot {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    footer .logo-foot span { color: var(--cyan); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .hero { padding: 80px 0 60px; }
+      .section { padding: 70px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BLOBS -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">S<span>7</span>VENTECH</div>
+        <a href="#contato" class="nav-cta">Fale Conosco</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Tecnologia para Pequenos Negócios</div>
+      <h1>Seu negócio<br/>no digital<br/><em>do jeito certo</em></h1>
+      <p>Sites, sistemas e automações com IA — a S7ventech transforma sua presença online com tecnologia de verdade.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="servicos">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">O que fazemos</div>
+        <h2 class="section-title">Nossos Serviços</h2>
+        <p class="section-subtitle">Tecnologia focada para quem quer crescer no digital com estrutura sólida.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card card-web reveal">
+          <span class="card-icon">🌐</span>
+          <h3 class="card-title">Web & Presença Online</h3>
+          <ul class="card-items">
+            <li>Criação de sites profissionais</li>
+            <li>Landing pages de alta conversão</li>
+            <li>Cardápios virtuais</li>
+            <li>Link na bio profissional (Linktree personalizado)</li>
+          </ul>
+        </div>
+
+        <div class="service-card card-ia reveal">
+          <span class="card-icon">🤖</span>
+          <h3 class="card-title">IA & Automação</h3>
+          <ul class="card-items">
+            <li>Chatbot para atendimento no WhatsApp/Instagram</li>
+            <li>Automação de respostas e follow-up</li>
+            <li>Criação de agentes de IA personalizados</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PACKAGES -->
+  <section class="section" id="pacotes">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Combinações inteligentes</div>
+        <h2 class="section-title">Pacotes</h2>
+        <p class="section-subtitle">Serviços agrupados para maximizar seus resultados com o melhor custo-benefício.</p>
+      </div>
+
+      <div class="packages-grid">
+
+        <div class="pkg-card reveal">
+          <span class="pkg-emoji">🌱</span>
+          <h3 class="pkg-name">Starter</h3>
+          <p class="pkg-ideal">Para quem está começando do zero</p>
+          <ul class="pkg-items">
+            <li>Site profissional</li>
+            <li>Link na bio personalizado</li>
+          </ul>
+          <a href="#contato" class="pkg-btn">Quero esse pacote</a>
+        </div>
+
+        <div class="pkg-card featured reveal">
+          <div class="pkg-badge">Mais Popular</div>
+          <span class="pkg-emoji">💎</span>
+          <h3 class="pkg-name">Tech</h3>
+          <p class="pkg-ideal">Para negócios que querem escalar</p>
+          <ul class="pkg-items">
+            <li>Site ou Landing page</li>
+            <li>Chatbot no WhatsApp/Instagram</li>
+            <li>Automação de atendimento com IA</li>
+          </ul>
+          <a href="#contato" class="pkg-btn">Quero esse pacote</a>
+        </div>
+
+        <div class="pkg-card reveal">
+          <span class="pkg-emoji">🤖</span>
+          <h3 class="pkg-name">IA Full</h3>
+          <p class="pkg-ideal">Para quem quer atendimento 100% automatizado</p>
+          <ul class="pkg-items">
+            <li>Agente de IA personalizado</li>
+            <li>Chatbot + automação de follow-up</li>
+            <li>Integração com site ou landing page</li>
+          </ul>
+          <a href="#contato" class="pkg-btn">Quero esse pacote</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contato">
+    <div class="container">
+      <div class="cta-box reveal">
+        <h2>Pronto para crescer?</h2>
+        <p>Fale com a nossa equipe e descubra qual solução é ideal para o seu negócio.</p>
+        <div class="cta-buttons">
+          <a href="https://wa.me/55SEUNUMERO" class="btn-primary">💬 Falar no WhatsApp</a>
+          <a href="mailto:contato@s7ventech.com" class="btn-secondary">✉️ Enviar e-mail</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="logo-foot">S<span>7</span>VENTECH</div>
+      <p>© 2026 S7ventech. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
